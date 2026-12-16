@@ -37,6 +37,18 @@ class ConfigTests(unittest.TestCase):
             self.assertNotIn("organization_key", public)
             self.assertNotIn("viewer_code", public)
 
+    def test_location_consent_requires_boolean(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            store = ConfigStore(Path(directory) / "config.json")
+            for invalid in ("false", "true", 0, 1, None, []):
+                with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                    store.update({"location_enabled": invalid})
+            self.assertFalse(store.snapshot()["location_enabled"])
+            store.update({"location_enabled": True})
+            self.assertTrue(store.snapshot()["location_enabled"])
+            store.update({"location_enabled": False})
+            self.assertFalse(store.snapshot()["location_enabled"])
+
     def test_invalid_center_url_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             store = ConfigStore(Path(directory) / "config.json")
