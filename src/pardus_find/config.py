@@ -108,7 +108,8 @@ class ConfigStore:
                 if key == "organization_key" and len(value) < 12:
                     raise ValueError("Kurum anahtarı en az 12 karakter olmalı")
                 if key == "location_enabled":
-                    value = bool(value)
+                    if not isinstance(value, bool):
+                        raise ValueError("Konum izni boolean olmalıdır")
                 updated[key] = value
             self._write(updated)
             self._data = updated
