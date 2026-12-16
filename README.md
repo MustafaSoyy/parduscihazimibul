@@ -1,28 +1,24 @@
 # Pardus Cihazımı Bul
 
-- Pardus Cihazımı Bul, Cihaz Konumunu web paneli üzerinden görüntüleyen açık kaynaklı bir cihazımı bul uygulamasıdır.
-- Amaç Pardus Kullanan Cihazlar Kaybolduğunda Kolayca Bulunmasını Sağlamaktır.
- 
-> Bu sürüm, aynı Wi-Fi ağı içinde çalışan yerel prototiptir.
-> İlerleyen Sürümlerde Sunucu Desteği ile İnternet olan her yerde çalışacak sürüme geçilebilir şuan elimde herhangi bir sunucu olmadığı için şimdilik yerel ağ ile hazırlanmıştır.
+Pardus bilgisayarının konumunu aynı Wi-Fi ağındaki bir cihazdan web paneli üzerinden görüntüleyen yerel prototip. Yalnızca kendi cihazınızda veya açık izinle kullanın. Bu sürüm internet üzerinden uzaktan takip sunmaz.
 
 ## Gereksinimler
 
-  - amd64 64 Bit Bilgisayar
-  - İnternet Bağlantısı
-  - Pardus Gnome
-  - Bilgisayar ve konum görüntüleyen cihaz aynı Wi-Fi ağında olması gerekir (ilk sürüm)
-    
-## Önemli Not
-Eğer Konum Düşük hassasiyetle gösterirse uygulama 3 son seçenek olan BeaconDB ile bulmuştur gerçek konuma daha yakın hassas konum için sistemi daha hassas konum olan Positon servisi ile bulana kadar yani doğruluğu yüksek konumu bulana kadar (gerçek konumunuza en yakın konum) yeniden başlatın. Düşük hassasiyet kullanan BeaconDB servisi hiçbiri çalışmazsa yaklaşık konum bulmak için konulmuştur.
+- Pardus GNOME ve amd64 işlemci
+- Kurulum için internet bağlantısı
+- Bilgisayar ve görüntüleme cihazı için aynı güvenilir Wi-Fi ağı
 
-### Kurulum
+## Konum doğruluğu
+
+BeaconDB yedek kaynağı kullanıldığında gösterilen konum yaklaşık olabilir. Düşük hassasiyetli bir sonucu kesin adres olarak yorumlamayın. Panel açılmıyorsa önce iki cihazın aynı ağda olduğunu kontrol edin. Hata bildirirken koordinatları, panel adresini ve kişisel bilgileri gizleyin.
+
+## Kurulum
 
 1. [Orijinal takım sürümü 0.1.7 `.deb` paketini indirin.](https://github.com/techasl7585/parduscihazimibul/releases/download/v0.1.7/pardus-cihazimi-bul_0.1.7_amd64.deb)
 2. İndirilen pakete çift tıklayın.
 3. Pardus Paket Kurucu'da **Kur** düğmesine basın.
 4. İstendiğinde sistem parolanızı girin.
-5. Bilgisayar ve konum görüntüleyen cihaz aynı Wi-Fi ağına bağladıktan sonra (ilk sürüm)
+5. İki cihazı aynı Wi-Fi ağına bağlayın.
 6. Uygulamalar menüsünden **Pardus Cihazımı Bul** uygulamasını açın.
 
 Terminal kullanmak zorunlu değildir. Kurulum paketi gerekli Python, GTK,
