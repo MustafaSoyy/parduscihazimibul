@@ -10,6 +10,7 @@ import uuid
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 
 DEFAULT_PORT = 8765
@@ -82,7 +83,8 @@ class ConfigStore:
             return {
                 key: deepcopy(value)
                 for key, value in self._data.items()
-                if key not in {"admin_token", "organization_key", "viewer_code"}
+                if key in {"version", "device_id", "device_name", "center_url",
+                           "location_enabled", "heartbeat_seconds", "online_timeout_seconds"}
             }
 
     def update(self, changes: dict[str, Any]) -> dict[str, Any]:
@@ -103,8 +105,15 @@ class ConfigStore:
                         raise ValueError(f"{key} boş bırakılamaz")
                 if key == "center_url":
                     value = value.rstrip("/")
-                    if not value.startswith(("http://", "https://")):
-                        raise ValueError("Merkez adresi http:// veya https:// ile başlamalı")
+                    try:
+                        url = urlsplit(value)
+                        if (url.scheme not in {"http", "https"} or not url.hostname or
+                                url.username is not None or url.password is not None or
+                                url.query or url.fragment or any(c.isspace() for c in value)):
+                            raise ValueError
+                        _ = url.port
+                    except ValueError:
+                        raise ValueError("Geçerli bir HTTP(S) merkez adresi girin") from None
                 if key == "organization_key" and len(value) < 12:
                     raise ValueError("Kurum anahtarı en az 12 karakter olmalı")
                 if key == "location_enabled":
