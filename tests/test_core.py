@@ -49,11 +49,24 @@ class ConfigTests(unittest.TestCase):
             store.update({"location_enabled": False})
             self.assertFalse(store.snapshot()["location_enabled"])
 
+    def test_public_config_uses_an_allowlist(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "config.json"
+            private = ConfigStore(path).snapshot()
+            private["future_private_key"] = "do-not-expose"
+            path.write_text(json.dumps(private), encoding="utf-8")
+            self.assertNotIn("future_private_key", ConfigStore(path).public())
+
     def test_invalid_center_url_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             store = ConfigStore(Path(directory) / "config.json")
-            with self.assertRaises(ValueError):
-                store.update({"center_url": "example.com"})
+            for invalid in ("example.com", "http://", "http://user:pass@example.com",
+                            "https://example.com:bad", "http://example.com/a?secret=1",
+                            "http://example.com/#secret", "http://bad host"):
+                with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                    store.update({"center_url": invalid})
+            store.update({"center_url": "http://127.0.0.1:8765/"})
+            self.assertEqual(store.snapshot()["center_url"], "http://127.0.0.1:8765")
 
 
 class LocationTests(unittest.TestCase):
