@@ -44,7 +44,7 @@ class DeviceStore:
             )
 
     def upsert(self, payload: dict[str, Any], now: float | None = None) -> None:
-        now = now or time.time()
+        now = time.time() if now is None else now
         location = payload.get("location") or {}
         with self._lock, self._connection:
             self._connection.execute(
@@ -98,10 +98,10 @@ class DeviceStore:
     def list_devices(
         self, online_timeout_seconds: int, now: float | None = None
     ) -> list[dict[str, Any]]:
-        now = now or time.time()
+        now = time.time() if now is None else now
         with self._lock:
             rows = self._connection.execute(
-                "SELECT * FROM devices ORDER BY last_seen DESC"
+                "SELECT * FROM devices ORDER BY last_seen DESC, device_id"
             ).fetchall()
         devices: list[dict[str, Any]] = []
         for row in rows:
